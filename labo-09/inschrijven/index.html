@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labo 9 - Maaklab Linkeroever: inschrijven</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+
+<body>
+  <!-- This time the stylesheet is locked: do not change css/stijl.css. You write the form, in this file,
+       in the place marked below. The assignment lists every field; the screenshot shows the result.
+       The stylesheet expects: each label with its control in a div with the class "veld"; each radio button
+       or checkbox with its label in a div with the class "keuze" (the input first, then the label);
+       a hint under a field in a p with the class "hint". -->
+  <header class="kop">
+    <p class="naam">Maaklab Linkeroever</p>
+  </header>
+  <main>
+    <h1>Schrijf je in voor een workshop</h1>
+    <p class="lead">Vul het formulier in. Je krijgt binnen de twee werkdagen een bevestiging.</p>
+
+    <!-- your form goes here -->
+    <form action="bedankt.html" method="get">
+      <fieldset>
+        <legend>Wie ben je?</legend>
+        <div class="veld">
+        <label for="Naam">Naam</label>
+          <input type="text" id="Naam" name="naam" minlength="2" autocomplete="name" required>
+        </div>
+        <div class="veld">
+        <label for="E-mailadres">E-mailadres</label>
+          <input type="email" id="E-mailadres" name="email" autocomplete="email" required>
+        </div>
+        <div class="veld">
+        <label for="Telefoon">Telefoon</label>
+          <input type="tel" id="Telefoon" name="telefoon" autocomplete="tel">
+          <p class="hint">Niet verplicht. Alleen als we je dringend moeten bereiken.</p>
+        </div>
+        <div class="veld">
+        <label for="Postcode">Postcode</label>
+          <input type="text" id="Postcode" name="postcode" autocomplete="postal-code" inputmode="numeric" pattern="[1-9][0-9]{3}" title="Vier cijfers, bijvoorbeeld 2050">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Welke workshop?</legend>
+        <div class="veld">
+        <label for="workshop">Workshop</label>
+        <select name="workshop" id="workshop" required>
+          <option value="">Kies een workshop</option>
+          <option value="lasersnijden">Lasersnijden voor beginners</option>
+          <option value="3d-printen">3D-printen: je eerste model</option>
+          <option value="solderen">Solderen zonder angst</option>
+          <option value="textiel">Textiel: de digitale naaimachine</option>
+        </select>
+        </div>
+        <div class="veld">
+        <label for="Aantal">Aantal deelnemers</label>
+        <input type="number" id="Aantal" name="aantal" min="1" max="4" value="1" required>
+        <p class="hint">Hoogstens vier per inschrijving.</p>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Heb je ervaring?</legend>
+        <div class="keuze">
+          <input type="radio" name="ervaring" value="geen" id="geen" checked>
+          <label for="geen">Nog geen</label>
+        </div>
+        <div class="keuze">
+          <input type="radio" name="ervaring" value="beetje" id="beetje">
+          <label for="beetje">Een beetje</label>
+        </div>
+        <div class="keuze">
+          <input type="radio" name="ervaring" value="veel" id="veel">
+          <label for="veel">Veel</label>
+        </div>
+      </fieldset>
+      <div class="veld">
+        <label for="opmerking">Opmerking of vraag</label>
+        <textarea name="opmerking" id="opmerking" rows="4"></textarea>
+      </div>
+      <div class="keuze">
+        <input type="checkbox" name="akkoord" id="akkoord" value="ja" required>
+        <label for="akkoord">Ik ga akkoord met het huisreglement</label>
+      </div>      
+        <button type="submit">Schrijf je in</button>
+    </form>
+  </main>
+  <footer>
+    <p>Maaklab Linkeroever · Blancefloerlaan, Antwerpen · open op woensdag en zaterdag</p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+/* stijl.css - labo 9, zonnehoek (reset.css and fonts.css are linked before this file) */
+
+/* === tokens === */
+
+:root {
+    /* kleuren */
+    --oppervlak: hsl(45 40% 97%);
+    --inkt: hsl(150 25% 12%);
+    --gedempt: hsl(150 8% 40%);
+    --accent: hsl(150 45% 28%);
+    --lijn: hsl(45 20% 82%);
+
+    /* letters */
+    --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+
+    /* hoeken, duur en curve */
+    --hoeken: 0.5rem;
+    --duur: 200ms;
+    --curve: ease-out;
+
+    /* tekstschaal */
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xxl: 1.953rem;
+
+    /* witruimte */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+}
+
+/* === base === */
+
+body {
+    background-color: var(--oppervlak);
+    font-family: var(--font-body);
+    color: var(--inkt);
+    line-height: 1.5;
+}
+
+/* === the bar and the menu button === */
+
+.balk {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-m);
+    border-bottom: 1px solid var(--lijn);
+}
+
+.naam {
+    font-size: var(--text-l);
+    font-weight: bold;
+    align-content: center;
+}
+
+.menu-knop {
+    display: flex;
+    gap: var(--space-xs);
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--lijn);
+    border-radius: var(--hoeken);
+    background-color: transparent;
+    color: var(--inkt);
+}
+
+.menu-knop:focus-visible {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+svg {
+    width: 1.25em;
+}
+
+/* === the menu: a popover under the bar on narrow screens (8.8, 8.9) === */
+
+nav {
+    position: fixed;
+    top: 4.5rem;
+    left: var(--space-m);
+    right: var(--space-m);
+    width: auto;
+    margin: 0;
+    padding: var(--space-m);
+    background-color: var(--oppervlak);
+    border: 1px solid var(--lijn);
+    border-radius: var(--hoeken);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding-left: 0;
+}
+
+nav li {
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: var(--space-s);
+    border-radius: var(--hoeken);
+    color: var(--inkt);
+    font-size: var(--text-m);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:focus-visible {
+    color: var(--accent);
+    background-color: white;
+}
+
+nav::backdrop {
+    background-color: rgb(0 0 0 / 0.3);
+}
+
+/* === the questions: details and summary (8.8), an arrow that turns (8.6) === */
+
+main {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+}
+
+h1 {
+    margin-bottom: var(--space-m);
+    font-size: var(--text-xxl);
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.lead {
+    margin-bottom: var(--space-l);
+    color: var(--gedempt);
+    font-size: var(--text-l);
+}
+
+details {
+    border-bottom: 1px solid var(--lijn);
+}
+
+details > summary {
+    display: flex;
+    align-items: center;
+    padding: var(--space-m) 0;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+}
+
+summary::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: var(--space-s);
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--duur) var(--curve);
+}
+
+details[open] summary::before {
+    transform: rotate(45deg);
+}
+
+summary:focus-visible {
+    color: var(--accent);
+}
+
+details p {
+    max-width: 65ch;
+    padding-bottom: var(--space-m);
+    padding-left: var(--space-l);
+}
+
+/* === hover only where hovering exists (6.9) === */
+
+@media (hover: hover) {
+    .menu-knop:hover {
+        color: var(--accent);
+        border: 1px solid var(--accent);
+    }
+
+    nav a:hover {
+        color: var(--accent);
+        background-color: white;
+    }
+
+    summary:hover {
+        color: var(--accent);
+    }
+}
+
+/* === from 48rem: no button, the navigation is a plain row (8.9) === */
+
+@media (width >= 48rem) {
+    .menu-knop {
+        display: none;
+    }
+
+    nav {
+        display: block;
+        position: static;
+        width: auto;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        gap: var(--space-m);
+    }
+
+    nav a {
+        padding: var(--space-xs) var(--space-s);
+    }
+
+    nav::backdrop {
+        background: transparent;
+    }
+}
+
+/* === footer === */
+
+footer {
+    padding: var(--space-l);
+    border-top: 1px solid var(--lijn);
+    color: var(--gedempt);
+    font-size: var(--text-s);
+    text-align: center;
+}
+
+/* === reduced motion (8.5) === */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
